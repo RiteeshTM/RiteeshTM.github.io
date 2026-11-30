@@ -5,10 +5,9 @@
     <!-- Intro -->
     <section class="intro">
       <h1 class="name">{{ profile.name }}</h1>
-      <p class="tagline">{{ profile.tagline }}</p>
-
       <div class="intro-body">
         <div class="bio">
+          <p class="tagline">{{ profile.tagline }}</p>
           <p>
             I am a B.Tech student in Computer Science and Engineering at
             <a href="https://www.amrita.edu/" target="_blank" rel="noopener">Amrita Vishwa Vidyapeetham</a>,
@@ -16,17 +15,8 @@
             <a href="https://study.iitm.ac.in/ds/" target="_blank" rel="noopener">IIT Madras</a>.
           </p>
           <p>
-            I like building systems end to end, from backend services and infrastructure to the ML models that run
-            on them. Recently I have worked on a
-            <a href="https://github.com/RiteeshTM/Federated-Decentralized-Social-Networking-Platform" target="_blank" rel="noopener">federated social network</a>
-            that interoperates with Mastodon, an
-            <a href="https://github.com/RiteeshTM/canary" target="_blank" rel="noopener">AST-based API breaking-change detector</a>,
-            and an
-            <a href="https://github.com/RiteeshTM/SentraGrade" target="_blank" rel="noopener">explainable out-of-distribution detection</a>
-            pipeline for produce grading.
-          </p>
-          <p>
-            I won 1st place at the NIT Tiruchirappalli Ideathon (AI for All Track) in February 2026.
+            I am interested in <strong>Backend &amp; Distributed Systems</strong>, <strong>Machine Learning (ML)</strong>,
+            and <strong>LLM Applications</strong>.
           </p>
         </div>
 
@@ -35,16 +25,16 @@
         </figure>
       </div>
 
-      <p class="interests">
-        I am interested in <strong>Backend &amp; Distributed Systems</strong>, <strong>Machine Learning (ML)</strong>,
-        and <strong>LLM Applications</strong>. Right now, I am especially interested in RAG, multi-agent
-        orchestration, and reliable ML evaluation.
-      </p>
-
       <p class="link-row">
         <template v-for="(l, i) in contactLinks" :key="l.label">
           <span v-if="i" class="sep">|</span>
-          <a :href="l.href" :target="l.href.startsWith('http') ? '_blank' : null" rel="noopener">{{ l.label }}</a>
+          <a
+            :href="l.href"
+            :target="l.href.startsWith('http') ? '_blank' : null"
+            rel="noopener"
+            :title="l.label === 'Email' ? profile.email : null"
+            @click="l.label === 'Email' && copyEmail()"
+          >{{ l.label === 'Email' && copied ? 'Email copied!' : l.label }}</a>
         </template>
       </p>
     </section>
@@ -107,7 +97,8 @@
       <ul class="plain-list">
         <li v-for="c in certifications" :key="c.title">
           <strong>{{ c.date }}</strong>:
-          <a :href="c.href" target="_blank" rel="noopener">{{ c.title }}</a>, {{ c.issuer }}.
+          <a v-if="c.href" :href="c.href" target="_blank" rel="noopener">{{ c.title }}</a>
+          <template v-else>{{ c.title }}</template>, {{ c.issuer }}.
         </li>
       </ul>
     </PageSection>
@@ -123,6 +114,7 @@
 </template>
 
 <script setup>
+import { ref } from 'vue'
 import SiteNav from './components/SiteNav.vue'
 import PageSection from './components/PageSection.vue'
 import { profile, news, projects, achievements, education, skills, certifications } from './data.js'
@@ -142,6 +134,16 @@ const contactLinks = [
   { label: 'GitHub', href: profile.github },
 ]
 
+// mailto: does nothing when no desktop mail app is configured (e.g. Gmail-in-browser users),
+// so also copy the address and show brief feedback.
+const copied = ref(false)
+function copyEmail() {
+  navigator.clipboard?.writeText(profile.email).then(() => {
+    copied.value = true
+    setTimeout(() => (copied.value = false), 2000)
+  }).catch(() => {})
+}
+
 const year = new Date().getFullYear()
 </script>
 
@@ -154,20 +156,20 @@ const year = new Date().getFullYear()
 
 /* Intro */
 .name {
-  margin: 0;
+  margin: 0 0 0.6rem;
   font-size: 2.3rem;
   font-weight: 700;
   color: var(--heading);
 }
 .tagline {
-  margin: 0.4rem 0 2rem;
+  margin: 0 0 1.5rem;
   font-size: 1.3rem;
   font-weight: 600;
   color: var(--muted);
 }
 .intro-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-columns: minmax(0, 1fr) 300px;
   gap: 2.75rem;
   align-items: start;
 }
@@ -177,7 +179,7 @@ const year = new Date().getFullYear()
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-  aspect-ratio: 4 / 4.4;
+  aspect-ratio: 1 / 1;
 }
 .photo img {
   width: 100%;
@@ -186,7 +188,6 @@ const year = new Date().getFullYear()
   object-position: center 60%;
   display: block;
 }
-.interests { margin-top: 1.75rem; }
 .link-row {
   margin-top: 2rem;
   text-align: center;

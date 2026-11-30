@@ -13,6 +13,8 @@ export const profile = {
 
 // Newest first. `html` allows inline links / bold.
 export const news = [
+  { date: 'Oct.2026', html: 'Completed the <strong>Diploma in Programming</strong> from the IIT Madras BS in Data Science Programme.' },
+  { date: 'Sep.2026', html: 'Our team made it to the <strong>Top 1,000</strong> among 8,000+ teams in the <strong>Amazon ML Challenge 2026</strong> (Rank 735, score 0.9835).' },
   { date: 'Aug.2026', html: 'Started building <a href="https://github.com/RiteeshTM/SentraGrade" target="_blank" rel="noopener">SentraGrade</a>, an explainable out-of-distribution detection pipeline for automated produce grading.' },
   { date: 'Aug.2026', html: 'Released <a href="https://github.com/RiteeshTM/canary" target="_blank" rel="noopener">Canary</a>, an AST-based CLI that catches API breaking changes in JS/TS codebases.' },
   { date: 'Feb.2026', html: 'Won <strong>1st Place</strong> at the <strong>NIT Tiruchirappalli Ideathon</strong> (AI for All Track, TCS Foundation &amp; IndiaAI Initiative).' },
@@ -20,7 +22,8 @@ export const news = [
   { date: 'Jan.2026', html: 'Built <a href="https://github.com/USER1043/VoiceDrivenFinanceSystem" target="_blank" rel="noopener">VoxFin</a>, a voice-driven finance backend using Whisper and FLAN-T5.' },
   { date: 'Aug.2025', html: 'Earned the <strong>Advanced Certificate in Machine Learning and Data Science</strong> from the IIT Madras BS Programme.' },
   { date: 'Sep.2024', html: 'Ranked <strong>8th</strong> in the <strong>AWS DeepRacer Virtual Race</strong> (AWS Cloud Club, IIT Madras).' },
-  { date: 'Sep.2024', html: 'Earned the <strong>Diploma in Data Science</strong> from the IIT Madras BS Programme.' },
+  { date: 'Sep.2024', html: 'Completed the <strong>Foundation Level in Programming and Data Science</strong> from the IIT Madras BS Programme.' },
+  { date: 'Aug.2024', html: 'Earned <strong>AWS Cloud Quest: Cloud Practitioner</strong>.' },
 ]
 
 export const projects = [
@@ -68,6 +71,12 @@ export const projects = [
 
 export const achievements = [
   {
+    date: 'Sep 2026',
+    org: 'Amazon',
+    title: 'Amazon ML Challenge 2026 – Top 1,000 (Rank 735)',
+    desc: 'Ranked 735 among 8,000+ teams with an overall score of 0.9835.',
+  },
+  {
     date: 'Feb 2026',
     org: 'NIT Tiruchirappalli',
     title: 'Ideathon – 1st Place',
@@ -113,10 +122,15 @@ export const skills = [
   { label: 'Backend / Infra', items: 'FastAPI, Flask, REST APIs, Redis, Docker, Git, Linux, Postman, CI/CD (GitHub Actions)' },
   { label: 'Cloud', items: 'AWS, Azure' },
   { label: 'Databases', items: 'MySQL, PostgreSQL, MongoDB, SQLite, Vector DB (Chroma)' },
-  { label: 'AI / ML', items: 'TensorFlow, Hugging Face Transformers, Scikit-learn, NumPy, Pandas, Prompt Engineering, Embeddings, RAG, Vector Databases, Multi-Agent Orchestration, Groq / OpenAI APIs' },
+  { label: 'AI / ML', items: 'Machine Learning, Deep Learning, TensorFlow, Hugging Face Transformers, Scikit-learn, NumPy, Pandas, Prompt Engineering, Embeddings, RAG, Vector Databases, Multi-Agent Orchestration, Groq / OpenAI APIs' },
 ]
 
 export const certifications = [
+  {
+    title: 'Diploma in Programming',
+    issuer: 'IIT Madras BS in Data Science Programme',
+    date: 'Oct 2026',
+  },
   {
     title: 'Advanced Certificate in Machine Learning and Data Science',
     issuer: 'IIT Madras BS Programme',
@@ -124,10 +138,15 @@ export const certifications = [
     href: 'https://drive.google.com/file/d/1sCXMMtGNCFzJZXkoGHsAxhjoDsHmgwK6/view',
   },
   {
-    title: 'Diploma in Data Science',
+    title: 'Foundation Level in Programming and Data Science',
     issuer: 'IIT Madras BS Programme',
     date: 'Sep 2024',
     href: 'https://drive.google.com/file/d/1FOsaRfCcp4dk4JRprNlCygfNr1pd3ZAy/view',
+  },
+  {
+    title: 'AWS Cloud Quest: Cloud Practitioner',
+    issuer: 'Amazon Web Services',
+    date: 'Aug 2024',
   },
   {
     title: 'Azure Fundamentals',
